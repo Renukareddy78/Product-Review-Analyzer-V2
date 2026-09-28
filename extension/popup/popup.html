@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Review Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-icon">✨</div>
+        <div>
+          <h1 class="app-title">Review Analyzer AI</h1>
+          <span class="version-tag">Manifest V3 • FastAPI</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Status Card -->
+    <div id="status-card" class="status-card">
+      <div class="status-indicator">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Detecting product page...</span>
+      </div>
+      <div id="product-name" class="product-name">--</div>
+    </div>
+
+    <!-- Main Action Button -->
+    <button id="analyze-btn" class="btn-analyze" disabled>
+      <span class="btn-icon">⚡</span>
+      <span class="btn-text">Analyze Page Reviews</span>
+    </button>
+
+    <!-- Loading Shimmer State -->
+    <div id="loading-state" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Extracting customer reviews & processing insights...</p>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="error-state" class="error-box hidden">
+      <div class="error-title">⚠️ Analysis Failed</div>
+      <p id="error-msg" class="error-msg">Backend service unavailable.</p>
+      <button id="retry-btn" class="btn-retry">Retry Connection</button>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-container" class="results-container hidden">
+      
+      <!-- Sentiment Badge Row -->
+      <div class="sentiment-bar">
+        <div>
+          <div class="label">Overall Sentiment</div>
+          <div id="sentiment-badge" class="badge">Positive</div>
+        </div>
+        <div class="stats-group">
+          <div><strong id="pos-count">0</strong><small>Positive</small></div>
+          <div><strong id="neg-count">0</strong><small>Negative</small></div>
+          <div><strong id="total-count">0</strong><small>Total</small></div>
+        </div>
+      </div>
+
+      <!-- Executive Summary -->
+      <div class="card">
+        <h3>AI Executive Summary</h3>
+        <p id="summary-text">Summary results will appear here...</p>
+      </div>
+
+      <!-- Key Positive Points -->
+      <div class="card pos-card">
+        <h3 class="pos-heading">✓ Key Positive Points</h3>
+        <ul id="positive-list" class="point-list"></ul>
+      </div>
+
+      <!-- Key Negative Points -->
+      <div class="card neg-card">
+        <h3 class="neg-heading">✗ Key Negative Points</h3>
+        <ul id="negative-list" class="point-list"></ul>
+      </div>
+
+      <!-- Common Issues -->
+      <div class="card">
+        <h3>🏷️ Common Issues & Topics</h3>
+        <div id="issues-list" class="tag-cloud"></div>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <span>FastAPI Rule-Based AI Engine v1.0</span>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
