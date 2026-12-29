@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Sparkles, CheckCircle2, AlertTriangle, HelpCircle, Loader2, RefreshCw, Layers } from 'lucide-react';
-
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 export default function AnalysisModal({ isOpen, onClose, reviews, productName }) {
   const [loading, setLoading] = useState(false);
   const [analysisData, setAnalysisData] = useState(null);
@@ -10,7 +11,7 @@ export default function AnalysisModal({ isOpen, onClose, reviews, productName })
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/analyze', {
+      const response = await fetch(`${API_BASE_URL}/api/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -37,7 +38,7 @@ export default function AnalysisModal({ isOpen, onClose, reviews, productName })
       setAnalysisData(data);
     } catch (err) {
       console.error("Backend fetch error:", err);
-      setError(err.message || "Failed to reach AI analysis server at http://127.0.0.1:8000. Make sure the FastAPI backend is running.");
+     setError(err.message || `Failed to reach the backend at ${API_BASE_URL}.`);
     } finally {
       setLoading(false);
     }
